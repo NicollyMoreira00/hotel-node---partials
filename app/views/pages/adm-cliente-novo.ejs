@@ -17,7 +17,6 @@
  
             <h2>Novo cliente</h2>
  
-            <!-- MENSAGEM DE ERRO -->
             <% if (listaErros && listaErros.length > 0) { %>
  
                 <div class="alert alert-danger">
@@ -35,7 +34,6 @@
             <% } %>
  
  
-            <!-- MENSAGEM DE SUCESSO -->
             <% if (mensagemSucesso) { %>
  
                 <div class="alert alert-success">
@@ -45,7 +43,6 @@
             <% } %>
  
  
-            <!-- FORMULÁRIO -->
             <form action="/adm/adm-cliente-novo" method="post">
  
                 <!-- NOME -->
@@ -60,7 +57,7 @@
                 </div>
  
  
-                <!-- CEP -->
+                
                 <div class="form-group">
                     <label>CEP</label>
                     <input
@@ -72,7 +69,6 @@
                 </div>
  
  
-                <!-- NOME DE USUÁRIO -->
                 <div class="form-group">
                     <label>Nome de Usuário</label>
                     <input
@@ -84,7 +80,6 @@
                 </div>
  
  
-                <!-- E-MAIL -->
                 <div class="form-group">
                     <label>E-mail</label>
                     <input
@@ -96,8 +91,7 @@
                 </div>
  
  
-                <!-- SENHA -->
-                <div class="form-group">
+                   <div class="form-group">
                     <label>Senha</label>
                     <input
                         type="password"
@@ -107,7 +101,7 @@
                 </div>
  
  
-                <!-- CONFIRMAR SENHA -->
+             
                 <div class="form-group">
                     <label>Confirmar senha</label>
                     <input
@@ -118,7 +112,6 @@
                 </div>
  
  
-                <!-- TIPO -->
                 <div class="form-group">
                     <label>Tipo Usuário</label>
  
@@ -138,7 +131,6 @@
                 </div>
  
  
-                <!-- STATUS -->
                 <div class="form-group">
                     <label>Status</label>
  
