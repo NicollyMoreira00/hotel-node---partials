@@ -1,20 +1,20 @@
 const express = require("express");
 const router = express.Router();
 const { body, validationResult } = require("express-validator");
- 
- 
+
+
 
 router.get("/", (req, res) => {
     res.render("pages/index-adm");
 });
- 
- 
+
+
 
 router.get("/adm-cliente", (req, res) => {
     res.render("pages/adm-cliente");
 });
- 
- 
+
+
 
 router.get("/adm-cliente-novo", (req, res) => {
     res.render("pages/adm-cliente-novo", {
@@ -23,21 +23,22 @@ router.get("/adm-cliente-novo", (req, res) => {
         mensagemSucesso: null
     });
 });
- 
- 
+
+
+
 
 router.post(
     "/adm-cliente-novo",
- 
-    // NOME
+
+    
     body("nome")
         .trim()
         .notEmpty()
         .withMessage("O nome é obrigatório!")
         .bail()
-        .isLength({ min: 10, max: 50 })
-        .withMessage("O nome deve ter de 10 a 50 caracteres!"),
- 
+        .isLength({ min: 1, max: 10 })
+        .withMessage("O nome deve ter de 1 a 10 caracteres!"),
+
    
     body("email")
         .trim()
@@ -46,15 +47,15 @@ router.post(
         .bail()
         .isEmail()
         .withMessage("O e-mail deve ser válido!"),
- 
-  
+
+   
     body("senha")
         .notEmpty()
         .withMessage("A senha é obrigatória!")
         .bail()
         .isLength({ min: 8, max: 10 })
         .withMessage("A senha deve ter de 8 a 10 caracteres!"),
- 
+
     
     body("cSenha")
         .notEmpty()
@@ -64,10 +65,10 @@ router.post(
             if (value !== req.body.senha) {
                 throw new Error("As senhas estão diferentes!");
             }
- 
+
             return true;
         }),
- 
+
     
     body("tipo")
         .notEmpty()
@@ -75,7 +76,7 @@ router.post(
         .bail()
         .isInt({ min: 1, max: 2 })
         .withMessage("Tipo deve ser 1 ou 2!"),
- 
+
     
     body("status")
         .notEmpty()
@@ -83,8 +84,8 @@ router.post(
         .bail()
         .isInt({ min: 1, max: 2 })
         .withMessage("Status deve ser 1 ou 2!"),
- 
-   
+
+    
     body("nomeUsuario")
         .trim()
         .notEmpty()
@@ -92,7 +93,7 @@ router.post(
         .bail()
         .isLength({ min: 1, max: 10 })
         .withMessage("O nome de usuário deve ter de 1 a 10 caracteres!"),
- 
+
    
     body("cep")
         .trim()
@@ -104,27 +105,27 @@ router.post(
         .bail()
         .isNumeric()
         .withMessage("O CEP deve conter apenas números!"),
- 
-    
+
+  
     function (req, res) {
- 
+
         const error = validationResult(req);
- 
-       
+
+        
         if (!error.isEmpty()) {
- 
+
             console.log(error.array());
- 
+
             return res.render("pages/adm-cliente-novo", {
                 listaErros: error.array(),
                 campos: req.body,
                 mensagemSucesso: null
             });
         }
- 
 
+        
         console.log("Cliente válido:", req.body);
- 
+
         return res.render("pages/adm-cliente-novo", {
             listaErros: [],
             campos: {},
@@ -132,24 +133,24 @@ router.post(
         });
     }
 );
- 
- 
+
+
 
 router.get("/adm-cliente-edit", (req, res) => {
     res.render("pages/adm-cliente-edit");
 });
- 
- 
+
+
 
 router.get("/adm-cliente-list", (req, res) => {
     res.render("pages/adm-cliente-list");
 });
- 
- 
+
+
 
 router.get("/adm-cliente-del", (req, res) => {
     res.render("pages/adm-cliente-del");
 });
- 
- 
+
+
 module.exports = router;
